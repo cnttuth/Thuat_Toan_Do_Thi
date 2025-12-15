@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ứng dụng Đồ Thị</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🔷 Ứng dụng Đồ Thị</h1>
+        <p class="subtitle">Vẽ và xử lý đồ thị trực quan</p>
+      </header>
+
+      <div class="main-content">
+        <aside class="sidebar">
+          <div class="control-section">
+            <h3>⚙️ Chỉnh sửa</h3>
+            <button onclick="batCheDoThemDinh()">
+              <span>➕</span> Thêm đỉnh
+            </button>
+            <button onclick="batCheDoThemCanh()">
+              <span>🔗</span> Thêm cạnh (TS/SC)
+            </button>
+            <button onclick="chuyenHuongDoThi()">
+              <span>🔄</span> Chuyển hướng
+            </button>
+            <button onclick="batCheDoXoaDinh()">
+              <span>❌</span> Xóa Đỉnh
+            </button>
+            <button onclick="batCheDoXoaCanh()">
+              <span>❌</span> Xóa cạnh
+            </button>
+            <button onclick="resetMauSac()"><span>🎨</span> Reset Màu</button>
+          </div>
+
+          <div class="control-section">
+            <h3>🔍 Thuật toán Cơ bản</h3>
+            <button onclick="duyetBFS()"><span>📊</span> Duyệt BFS</button>
+            <button onclick="duyetDFS()"><span>📈</span> Duyệt DFS</button>
+
+            <button onclick="timDuongDiNganNhat()" class="secondary-btn">
+              <span>🔲</span> Đường ngắn nhất
+            </button>
+            <button onclick="kiemTraDoThiHaiPhia()">
+              <span>🔎</span> Kiểm tra 2 phía
+            </button>
+          </div>
+
+          <div class="control-section">
+            <h3>✨ Thuật toán Nâng cao</h3>
+            <button onclick="primMST()"><span>🌳</span> Prim (MST)</button>
+            <button onclick="kruskalMST()">
+              <span>🌿</span> Kruskal (MST)
+            </button>
+            <button onclick="fordFulkerson()">
+              <span>🌊</span> Ford-Fulkerson (Max Flow)
+            </button>
+            <button onclick="hierholzerEuler()">
+              <span>♻️</span> Hierholzer (Euler)
+            </button>
+          </div>
+
+          <div class="control-section">
+            <h3>📤 Xuất dữ liệu</h3>
+            <button onclick="xuatMaTranKe()" class="success">
+              <span>📋</span> Ma trận kề
+            </button>
+            <button onclick="xuatDanhSachKe()" class="success">
+              <span>📝</span> Danh sách kề
+            </button>
+            <button onclick="xuatDanhSachCanh()" class="success">
+              <span>📄</span> Danh sách cạnh
+            </button>
+            <button onclick="xuatDoThi()" class="success">
+              <span>💾</span> Xuất đồ thị
+            </button>
+          </div>
+        </aside>
+
+        <div class="content-right">
+          <main>
+            <div class="canvas-container">
+              <div class="canvas-header">
+                <span class="canvas-title">📐 Vùng vẽ đồ thị</span>
+                <span class="canvas-info"
+                  >Click để thao tác theo chế độ đang chọn</span
+                >
+              </div>
+              <canvas id="bang-ve" width="900" height="500"></canvas>
+            </div>
+          </main>
+
+          <div id="ket-qua">Chọn một chế độ để bắt đầu vẽ đồ thị.</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      // Logic Animation kết quả đã có trong hàm xuatKetQua,
+      // nên đoạn script này có thể được đơn giản hóa hoặc loại bỏ nếu styles.css đủ.
+      // Tuy nhiên, tôi sẽ giữ lại phần bạn đã cung cấp (để đảm bảo không mất tính năng)
+      const observer = new MutationObserver(() => {
+        const el = document.getElementById("ket-qua");
+        el.classList.add("active");
+        setTimeout(() => el.classList.remove("active"), 300);
+      });
+
+      observer.observe(document.getElementById("ket-qua"), {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+    </script>
+  </body>
+</html>
